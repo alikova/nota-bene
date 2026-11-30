@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Astra Learn Board — feature demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;font-family:'Figtree',system-ui,sans-serif;color:#FAFAFA;background:#0A0A0A;}
+  .shell{display:flex;height:100%;}
+  .rail{width:270px;flex-shrink:0;background:#0A0A0A;border-right:1px solid #1F1F24;padding:22px 18px;display:flex;flex-direction:column;gap:14px;}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;letter-spacing:-0.03em;}
+  .logo i{width:22px;height:22px;border-radius:7px;background:#6D74FF;display:inline-block;}
+  .logo span{color:#F5C542;}
+  .badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0A0A0A;background:#F5C542;border-radius:999px;padding:3px 8px;width:fit-content;}
+  .rail p{margin:0;font-size:13px;line-height:1.5;color:#A3A3AC;}
+  .rail h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 6px;color:#71717A;font-weight:600;}
+  .books{display:flex;flex-direction:column;gap:6px;flex:1;overflow:auto;min-height:80px;}
+  .book{text-align:left;background:#111114;border:1px solid #1F1F24;color:#FAFAFA;border-radius:999px;padding:9px 14px;cursor:pointer;font:inherit;font-size:13px;font-weight:500;}
+  .book:hover{background:#1A1A20;}
+  .book.on{background:#6D74FF;border-color:#6D74FF;color:#fff;}
+  .rail button.act{width:100%;padding:10px 14px;border-radius:999px;border:1px solid #2A2A32;background:#111114;color:#FAFAFA;cursor:pointer;font:inherit;font-size:13px;font-weight:600;}
+  .rail button.act:hover{background:#1A1A20;}
+  .store{font-size:11px;line-height:1.5;color:#71717A;font-family:'JetBrains Mono',monospace;background:#111114;border:1px solid #1F1F24;border-radius:16px;padding:12px 14px;}
+  .store b{color:#A3A3AC;font-weight:600;font-family:'Figtree',sans-serif;display:block;margin-bottom:6px;}
+  #mount{flex:1;margin:14px;min-width:0;}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="badge">Feature demo</div>
+    <div class="logo"><i></i>Astra <span>Board</span></div>
+    <p>One browser. Learn in Astra AI, copy a useful answer, Paste it here, tag the topic. Everything stays in this browser’s IndexedDB — no account sync, no other LLMs.</p>
+    <h2>Study books</h2>
+    <div class="books" id="books"></div>
+    <button class="act" id="newBook">+ New book</button>
+    <h2>This browser</h2>
+    <div class="store" id="store">astra-learn-board-db</div>
+  </aside>
+  <div id="mount"></div>
+</div>
+<script type="module">
+  import { Library } from './core/library.js';
+  import { NoteBoard } from './core/board.js';
+  import { KEYS } from './core/model.js';
+
+  const library = new Library();
+  const mount = document.getElementById('mount');
+  const booksEl = document.getElementById('books');
+  const storeEl = document.getElementById('store');
+  let board = null;
+  let index = null;
+
+  function renderBooks() {
+    booksEl.innerHTML = '';
+    index.books.forEach((b) => {
+      const btn = document.createElement('button');
+      btn.className = 'book' + (b.id === index.activeBookId ? ' on' : '');
+      btn.textContent = b.title;
+      btn.addEventListener('click', async () => {
+        index = await library.setActiveBook(b.id);
+        await board.setPage(b.pageId);
+        renderBooks();
+        renderStore();
+      });
+      btn.addEventListener('dblclick', async () => {
+        const title = prompt('Rename book', b.title);
+        if (!title) return;
+        index = await library.renameBook(b.id, title);
+        renderBooks();
+      });
+      booksEl.appendChild(btn);
+    });
+  }
+
+  async function renderStore() {
+    const keys = await library.listKeys();
+    const listed = keys.length ? keys.join('\n') : [
+      KEYS.palette, KEYS.prefs, KEYS.index, 'page:…'
+    ].join('\n');
+    storeEl.innerHTML = '<b>astra-learn-board-db / kv</b>' + listed.replace(/</g, '&lt;').replace(/\n/g, '<br>');
+  }
+
+  const { index: ready, palette } = await library.ensureReady();
+  index = ready;
+  const book = library.activeBook(index);
+  board = new NoteBoard(mount, { library, pageId: book.pageId, palette, skipEnsure: true });
+  window.board = board;
+  window.library = library;
+  renderBooks();
+  renderStore();
+  mount.addEventListener('state-changed', () => renderStore());
+
+  document.getElementById('newBook').addEventListener('click', async () => {
+    const title = prompt('Book title', 'New subject');
+    if (title === null) return;
+    const created = await library.createBook(title);
+    index = created.index;
+    await board.setPage(created.book.pageId);
+    renderBooks();
+    renderStore();
+  });
+</script>
+</body>
+</html>
