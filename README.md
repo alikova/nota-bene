@@ -1,5 +1,3 @@
-## Script Learn Board 
-
 # Astra Nota Bene (ANB)
 
 Study Board for One Browser
