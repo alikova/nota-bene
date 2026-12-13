@@ -23,13 +23,31 @@ Notes stay in **that browser’s** IndexedDB. Sharing the link does not share so
 
 ## Chrome shortcut (optional)
 
-So **Save to Board** appears while you select text on the learning chat site:
+So **Save to Board** appears while you select text on the learning chat site.
 
-1. On the board page, click **Get Chrome shortcut** and unzip the download.
-2. Open `chrome://extensions` → turn on **Developer mode** → **Load unpacked** → choose the unzipped folder.
-3. Stay on the board tab → click the extension icon → **Connect this page**.
-4. On the chat site, select text → **Save to Board** (chip), right‑click, or **Alt+Shift+S**.
-5. Reload the board tab — queued notes land in the active (or name-matched) subject.
+### 1. Download and unzip
+
+1. On the board, click **Get Chrome shortcut**.
+2. Unzip the file. Open folders until you see `manifest.json` (that folder is the one Chrome needs — not the zip itself).
+
+### 2. Load it in Chrome
+
+1. Open Chrome’s menu (**⋮**).
+2. Open **Extensions** → **Manage extensions**  
+   (some Chrome builds: **⋮** → **Tools** → **Extensions**).
+3. On the Extensions page, turn on **Developer mode** (toggle at the **top right of that page** — it is not a menu item under Tools).
+4. Click **Load unpacked**.
+5. Choose the folder that contains `manifest.json`.
+
+Nota Bene should appear in your extensions list. If you do not see its icon in the toolbar, open the puzzle-piece **Extensions** button and pin **Nota Bene**.
+
+### 3. Connect the board
+
+1. Open [https://alikova.github.io/nota-bene/](https://alikova.github.io/nota-bene/) in a tab.
+2. Click the **Nota Bene** extension icon.
+3. Press **Connect this page** and allow access if Chrome asks.
+4. On the chat site, select text → **Save to Board** (chip), right‑click → **Save to Nota Bene**, or **Alt+Shift+S**.
+5. Return to the Nota Bene tab (reload if needed) — queued notes land in the active or name-matched subject.
 
 One-click install from the Chrome Web Store can come later; until then this Load unpacked flow is required.
 
