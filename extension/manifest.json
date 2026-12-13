@@ -1,13 +1,14 @@
 {
   "manifest_version": 3,
   "name": "Nota Bene",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Chrome shortcut: save selected chat text into the Nota Bene board.",
   "permissions": ["storage", "contextMenus", "activeTab", "scripting"],
   "optional_host_permissions": ["http://*/*", "https://*/*"],
   "host_permissions": [
     "https://astra-ai.co/*",
     "https://*.astra-ai.co/*",
+    "https://app.astra-ai.co/*",
     "https://alikova.github.io/*"
   ],
   "background": {
@@ -19,10 +20,15 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://astra-ai.co/*", "https://*.astra-ai.co/*"],
+      "matches": [
+        "https://astra-ai.co/*",
+        "https://*.astra-ai.co/*",
+        "https://app.astra-ai.co/*"
+      ],
       "js": ["content-site.js"],
       "css": ["content-site.css"],
-      "run_at": "document_idle"
+      "run_at": "document_idle",
+      "all_frames": true
     },
     {
       "matches": ["https://alikova.github.io/nota-bene/*", "https://alikova.github.io/nota-bene/"],

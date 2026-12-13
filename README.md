@@ -46,8 +46,9 @@ Nota Bene should appear in your extensions list. If you do not see its icon in t
 1. Open [https://alikova.github.io/nota-bene/](https://alikova.github.io/nota-bene/) in a tab.
 2. Click the **Nota Bene** extension icon.
 3. Press **Connect this page** and allow access if Chrome asks.
-4. On the chat site, select text → **Save to Board** (chip), right‑click → **Save to Nota Bene**, or **Alt+Shift+S**.
-5. Return to the Nota Bene tab (reload if needed) — queued notes land in the active or name-matched subject.
+4. Open **https://app.astra-ai.co** (the learning app, not the marketing site). Select text in a lesson/chat.
+5. Use the **Save to Board** chip, right‑click → **Save to Nota Bene**, **Alt+Shift+S**, or the extension popup → **Save selection from this tab**.
+6. Return to the Nota Bene tab (reload if needed) — queued notes land in the active or name-matched subject.
 
 One-click install from the Chrome Web Store can come later; until then this Load unpacked flow is required.
 

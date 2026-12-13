@@ -9,7 +9,8 @@ chrome.runtime.onInstalled.addListener(() => {
       contexts: ['selection'],
       documentUrlPatterns: [
         'https://astra-ai.co/*',
-        'https://*.astra-ai.co/*'
+        'https://*.astra-ai.co/*',
+        'https://app.astra-ai.co/*'
       ]
     });
   });

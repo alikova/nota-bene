@@ -1,29 +1,29 @@
-// Popup logic: connect the open board tab and remember its URL.
+// Popup: save selection from the active tab, connect the board tab.
 const DEFAULT_BOARD = 'https://alikova.github.io/nota-bene/';
 const BRIDGE_ID = 'nota-bene-bridge';
 
 const statusEl = document.getElementById('status');
-const whereEl = document.getElementById('where');
 const connectBtn = document.getElementById('connect');
+const saveBtn = document.getElementById('saveSel');
 const openLink = document.getElementById('open');
 
 function setStatus(text) {
   statusEl.textContent = text || '';
 }
 
-openLink.href = DEFAULT_BOARD;
+function refreshCount() {
+  chrome.runtime.sendMessage({ type: 'nota-bene-count' }, (res) => {
+    const el = document.getElementById('count');
+    if (!el) return;
+    el.textContent = (res && res.ok) ? String(res.count) : '0';
+  });
+}
 
-chrome.runtime.sendMessage({ type: 'nota-bene-count' }, (res) => {
-  const el = document.getElementById('count');
-  if (!el) return;
-  el.textContent = (res && res.ok) ? String(res.count) : '0';
-});
+openLink.href = DEFAULT_BOARD;
+refreshCount();
 
 chrome.storage.local.get({ boardUrl: '' }, (data) => {
-  if (data.boardUrl) {
-    openLink.href = data.boardUrl;
-    whereEl.textContent = 'Connected board is ready. Saved text lands there.';
-  }
+  if (data.boardUrl) openLink.href = data.boardUrl;
 });
 
 function boardMatch(pageUrl) {
@@ -31,6 +31,47 @@ function boardMatch(pageUrl) {
   const dir = u.pathname.endsWith('/') ? u.pathname : u.pathname.replace(/[^/]*$/, '');
   return `${u.origin}${dir}*`;
 }
+
+saveBtn.addEventListener('click', async () => {
+  setStatus('');
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (!tab || !tab.id) {
+    setStatus('No active tab.');
+    return;
+  }
+  try {
+    const results = await chrome.scripting.executeScript({
+      target: { tabId: tab.id, allFrames: true },
+      func: () => {
+        const t = String(window.getSelection && window.getSelection() || '').trim();
+        return t;
+      }
+    });
+    const text = (results || []).map((r) => r && r.result).find((t) => t && t.length >= 2) || '';
+    if (!text) {
+      setStatus('Select text in the page first, then click again.');
+      return;
+    }
+    const res = await chrome.runtime.sendMessage({
+      type: 'nota-bene-enqueue',
+      note: {
+        text,
+        llm: 'chat',
+        query: '',
+        url: tab.url || '',
+        savedAt: Date.now()
+      }
+    });
+    if (res && res.ok) {
+      refreshCount();
+      setStatus('Saved. Open Nota Bene to fetch.');
+    } else {
+      setStatus('Could not save.');
+    }
+  } catch (e) {
+    setStatus('Cannot read this tab. Try app.astra-ai.co and select text.');
+  }
+});
 
 connectBtn.addEventListener('click', async () => {
   setStatus('');
@@ -49,7 +90,7 @@ connectBtn.addEventListener('click', async () => {
     return;
   }
   if (/(\.|^)astra-ai\.co$/.test(page.hostname)) {
-    setStatus('This is the chat site. Connect the Nota Bene page, not the chat.');
+    setStatus('This is the chat. Open Nota Bene, then Connect board tab.');
     return;
   }
 
@@ -79,6 +120,5 @@ connectBtn.addEventListener('click', async () => {
   const boardUrl = tab.url.split('#')[0];
   await chrome.storage.local.set({ boardUrl });
   openLink.href = boardUrl;
-  whereEl.textContent = 'Connected. Queued notes are sent into this page.';
-  setStatus('Connected.');
+  setStatus('Board connected.');
 });

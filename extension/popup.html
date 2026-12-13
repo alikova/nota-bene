@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!-- Extension popup: queue count, open board, Connect this page. -->
+<!-- Extension popup: save selection, queue count, connect board. -->
 <title>Nota Bene</title>
 <style>
   body {
@@ -50,10 +50,10 @@
 </head>
 <body>
   <h1>Nota Bene</h1>
-  <p>On the chat site, select text → <b>Save to Board</b>, right‑click, or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>.</p>
+  <p>On <b>app.astra-ai.co</b>, select text first. Then use the chip, right‑click, or the button below.</p>
   <p>Queued notes: <span class="count" id="count">0</span></p>
-  <p id="where">Open your board page, then connect it once.</p>
-  <button type="button" id="connect">Connect this page</button>
+  <button type="button" id="saveSel">Save selection from this tab</button>
+  <button type="button" class="secondary" id="connect">Connect board tab</button>
   <a class="btn secondary" id="open" href="https://alikova.github.io/nota-bene/" target="_blank" rel="noopener">Open Nota Bene</a>
   <p class="status" id="status"></p>
   <script src="popup.js"></script>
