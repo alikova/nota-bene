@@ -44,4 +44,3 @@ One-click install from the Chrome Web Store can come later; until then this Load
 | `extension/` | Chrome shortcut source |
 | `nota-bene-extension.zip` | Same extension, ready to download from the board |
 
-No keys, SSH files, or credentials belong in this repo.
