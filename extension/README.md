@@ -1,4 +1,6 @@
-# Nota Bene — Chrome shortcut
+# Chrome extension source
+
+Unpacked Chrome shortcut for Nota Bene.
 
 Public board: https://alikova.github.io/nota-bene/
 
