@@ -1,4 +1,6 @@
-# Astra Nota Bene (ANB)
+# Astra Nota Bene (A.n.b)
+
+- note well, worth remembering -
 
 Study Board for One Browser
 
