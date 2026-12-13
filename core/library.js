@@ -1,3 +1,6 @@
+/**
+ * Subject library: seed books, create/rename subjects, load/save pages.
+ */
 import { KvStore } from './storage.js';
 import {
   KEYS, DEFAULT_PALETTE, emptyIndex, emptyPage, emptyPrefs, makeBook, makeBrick, makeSource, uid
