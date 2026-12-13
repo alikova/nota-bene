@@ -1,3 +1,7 @@
+/**
+ * Optional Lego-style canvas board (paste bricks, groups, palette).
+ * The public demo page uses standalone.html instead of mounting this.
+ */
 import { Library } from './library.js';
 import {
   DEFAULT_PALETTE, GROUP_COLORS, FONTS, LLM_SOURCES, emptyPage, makeBrick, makeSource, uid,
