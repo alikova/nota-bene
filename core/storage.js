@@ -1,6 +1,6 @@
 /**
- * One IndexedDB: nota-bene-db / store "kv".
- * Keys are documented in model.js KEYS.
+ * IndexedDB wrapper (nota-bene-db / store "kv").
+ * get/set/keys used by the library — keys listed in model.js KEYS.
  */
 
 const DB_NAME = 'nota-bene-db';
