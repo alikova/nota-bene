@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Nota Bene",
   "version": "0.4.0",
-  "description": "Save selected chat text into Nota Bene with one shortcut.",
+  "description": "Chrome shortcut: save selected chat text into the Nota Bene board.",
   "permissions": ["storage", "contextMenus", "activeTab", "scripting"],
   "optional_host_permissions": ["http://*/*", "https://*/*"],
   "host_permissions": [
