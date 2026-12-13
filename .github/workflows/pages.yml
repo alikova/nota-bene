@@ -1,3 +1,4 @@
+# Optional Actions deploy for the public board (legacy branch Pages also works).
 name: Deploy board to GitHub Pages
 
 on:
