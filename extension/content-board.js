@@ -1,3 +1,4 @@
+// Injected on the Nota Bene board page: flush queued notes into the page.
 (function () {
   if (window.__notaBeneBridge) return;
   window.__notaBeneBridge = true;
