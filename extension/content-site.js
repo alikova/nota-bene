@@ -1,3 +1,4 @@
+// Injected on the chat site: selection chip, toast, Alt+Shift+S save.
 (function () {
   const chip = document.createElement('button');
   chip.id = 'nota-bene-chip';
