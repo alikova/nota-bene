@@ -1,3 +1,4 @@
+// Service worker: context menu, note queue in chrome.storage, message bridge.
 const MENU_ID = 'nota-bene-save';
 
 chrome.runtime.onInstalled.addListener(() => {
