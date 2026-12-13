@@ -1,6 +1,6 @@
 # Astra Nota Bene (A.n.b)
 
-- note well, worth remembering -
+  -- note well, worth remembering --
 
 Study Board for One Browser
 
