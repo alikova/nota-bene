@@ -1,6 +1,6 @@
 # Script Learn Board
 
-Study board for one browser: dark Astra-style UI, notes saved from Astra AI.
+Study Board for One Browser
 
 Centered **Start** hero → **nuclear subject tree** → optional dark notes per course.
 
