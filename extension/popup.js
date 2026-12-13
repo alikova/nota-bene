@@ -1,4 +1,4 @@
-const DEFAULT_BOARD = 'http://localhost:8010/standalone.html';
+const DEFAULT_BOARD = 'https://alikova.github.io/astra_notes/';
 const BRIDGE_ID = 'astra-board-bridge';
 
 const statusEl = document.getElementById('status');
@@ -9,6 +9,8 @@ const openLink = document.getElementById('open');
 function setStatus(text) {
   statusEl.textContent = text || '';
 }
+
+openLink.href = DEFAULT_BOARD;
 
 chrome.runtime.sendMessage({ type: 'astra-board-count' }, (res) => {
   const el = document.getElementById('count');

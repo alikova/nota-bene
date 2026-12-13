@@ -1,15 +1,14 @@
 {
   "manifest_version": 3,
   "name": "Script Learn Board",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Save selected text from Astra AI into Script Learn Board with one shortcut.",
   "permissions": ["storage", "contextMenus", "activeTab", "scripting"],
   "optional_host_permissions": ["http://*/*", "https://*/*"],
   "host_permissions": [
     "https://astra-ai.co/*",
     "https://*.astra-ai.co/*",
-    "http://localhost:8010/*",
-    "http://127.0.0.1:8010/*"
+    "https://alikova.github.io/*"
   ],
   "background": {
     "service_worker": "background.js"
@@ -26,7 +25,7 @@
       "run_at": "document_idle"
     },
     {
-      "matches": ["http://localhost:8010/*", "http://127.0.0.1:8010/*"],
+      "matches": ["https://alikova.github.io/astra_notes/*", "https://alikova.github.io/astra_notes/"],
       "js": ["content-board.js"],
       "run_at": "document_idle"
     }

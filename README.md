@@ -2,36 +2,20 @@
 
   -- note well, worth remembering --
 
-Study Board for One Browser
+Study board for one browser.
 
-Centered **Start** hero → **nuclear subject tree** → optional dark notes per course.
+**Open the board:** [https://alikova.github.io/astra_notes/](https://alikova.github.io/astra_notes/)
 
-Repo: [alikova/astra_notes](https://github.com/alikova/astra_notes)
+Paste notes from Astra AI, fetch them by subject. Notes stay in **that browser’s** IndexedDB.
 
-## Run
+## Chrome shortcut
 
-```
-python3 -m http.server 8010
-```
+On the board page → **Get Chrome shortcut**. Unzip → `chrome://extensions` → Developer mode → Load unpacked → on the board page, **Connect this page**.
 
-Open http://localhost:8010/standalone.html
+Select text on [astra-ai.co](https://astra-ai.co) → **Save to Board**.
 
-The same page has **Download extension**. Unzip it, then in Chrome: `chrome://extensions` → Developer mode → Load unpacked. On the board page, click the extension icon and **Connect this page**. That hands saved Astra text to this board. Each browser keeps its own notes.
+One-click install (no Load unpacked) needs a Chrome Web Store listing later.
 
-## What to show
+## Repo
 
-1. Top-center start (Figtree, dark + gold/periwinkle)  
-2. Subjects orbit a nucleus — click **Fetch notes**  
-3. Toggle **Show notes (optional)**  
-4. **Paste from Astra** into a subject (IndexedDB `script-learn-board-db`)  
-5. Optional **Chrome extension** in `extension/` — select text on astra-ai.co → **Save to Board**
-
-### Extension (shortcut on Astra)
-
-```
-chrome://extensions → Developer mode → Load unpacked → extension/
-```
-
-Select text on Astra → chip / right‑click / **Alt+Shift+S** → open the Learn Board tab to fetch.
-
-Separate from multi-LLM `notescript_app`.
+[github.com/alikova/astra_notes](https://github.com/alikova/astra_notes)

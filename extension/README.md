@@ -1,31 +1,11 @@
-# Script Learn Board — browser extension
+# Script Learn Board — Chrome shortcut
 
-Shows a **Save to Board** shortcut while you use **Astra AI** in Chrome / Edge / Brave.
+Public board: https://alikova.github.io/astra_notes/
 
-## Install (developer mode)
+## Install
 
-1. Open `chrome://extensions` (or `edge://extensions`)
-2. Turn on **Developer mode**
-3. **Load unpacked** → choose this `extension/` folder
-4. Open the Learn Board page, click this extension’s icon, and press **Connect this page**
+1. Download from the board (**Get Chrome shortcut**) or use this `extension/` folder
+2. `chrome://extensions` → Developer mode → Load unpacked
+3. Open the board → extension icon → **Connect this page**
 
-## How it works
-
-On **astra-ai.co**:
-
-1. Select text in a lesson / tutor reply  
-2. Click the floating **Save to Board** chip  
-   — or right‑click → **Save to Script Board**  
-   — or press **Alt+Shift+S**
-3. Open the Learn Board page you connected  
-   Queued notes are fetched into the active (or matched) subject automatically
-
-Source is always tagged **astra**. The extension does not log into Astra; it only sees the page you already opened.
-
-## Files
-
-| File | Role |
-| --- | --- |
-| `content-astra.js` | Chip + shortcut on Astra |
-| `content-board.js` | Flushes queue into the local board |
-| `background.js` | Context menu + `chrome.storage` queue |
+On astra-ai.co: select text → **Save to Board** / right‑click / **Alt+Shift+S**
