@@ -1,10 +1,10 @@
 # Astra Nota Bene (A.n.b)
 
-  -- note well, worth remembering --
+*-- note well, worth remembering --*
 
 Study board for one browser.
 
-**Open the board:** [https://alikova.github.io/astra_notes/](https://alikova.github.io/astra_notes/)
+**Board:** [https://alikova.github.io/astra_notes/](https://alikova.github.io/astra_notes/)
 
 Paste notes from Astra AI, fetch them by subject. Notes stay in **that browser’s** IndexedDB.
 
