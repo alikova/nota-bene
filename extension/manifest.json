@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Script Learn Board",
-  "version": "0.3.0",
-  "description": "Save selected text from Astra AI into Script Learn Board with one shortcut.",
+  "name": "Nota Bene",
+  "version": "0.4.0",
+  "description": "Save selected chat text into Nota Bene with one shortcut.",
   "permissions": ["storage", "contextMenus", "activeTab", "scripting"],
   "optional_host_permissions": ["http://*/*", "https://*/*"],
   "host_permissions": [
@@ -14,18 +14,18 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Script Learn Board",
+    "default_title": "Nota Bene",
     "default_popup": "popup.html"
   },
   "content_scripts": [
     {
       "matches": ["https://astra-ai.co/*", "https://*.astra-ai.co/*"],
-      "js": ["content-astra.js"],
-      "css": ["content-astra.css"],
+      "js": ["content-site.js"],
+      "css": ["content-site.css"],
       "run_at": "document_idle"
     },
     {
-      "matches": ["https://alikova.github.io/astra_notes/*", "https://alikova.github.io/astra_notes/"],
+      "matches": ["https://alikova.github.io/nota-bene/*", "https://alikova.github.io/nota-bene/"],
       "js": ["content-board.js"],
       "run_at": "document_idle"
     }

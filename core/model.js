@@ -1,13 +1,13 @@
 /**
- * Script Learn Board — one browser. Notes come from Astra AI.
+ * Nota Bene — one browser. Notes are pasted or saved from a chat site.
  *
- * IndexedDB `script-learn-board-db` / store `kv`:
+ * IndexedDB `nota-bene-db` / store `kv`:
  *   settings:palette
  *   settings:prefs     last topic (not a login)
  *   library:index      books (e.g. one exam / subject)
  *   page:{pageId}      bricks on the board
  *
- * Source is always this browser + Astra (or typed by hand).
+ * Source is this browser + chat (or typed by hand).
  */
 
 export const SCHEMA_VERSION = 1;
@@ -38,12 +38,12 @@ export const KEYS = {
 };
 
 export const LLM_SOURCES = [
-  { id: 'astra', label: 'Astra AI' },
+  { id: 'chat', label: 'Chat' },
   { id: '', label: 'I typed it' }
 ];
 
 export function emptyPrefs() {
-  return { lastLlm: 'astra', lastQuery: '' };
+  return { lastLlm: 'chat', lastQuery: '' };
 }
 
 export function guessBrickType(text) {

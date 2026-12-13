@@ -1,6 +1,6 @@
-# Script Learn Board — Chrome shortcut
+# Nota Bene — Chrome shortcut
 
-Public board: https://alikova.github.io/astra_notes/
+Public board: https://alikova.github.io/nota-bene/
 
 ## Install
 
@@ -8,4 +8,4 @@ Public board: https://alikova.github.io/astra_notes/
 2. `chrome://extensions` → Developer mode → Load unpacked
 3. Open the board → extension icon → **Connect this page**
 
-On astra-ai.co: select text → **Save to Board** / right‑click / **Alt+Shift+S**
+On the chat site: select text → **Save to Board** / right‑click / **Alt+Shift+S**

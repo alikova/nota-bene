@@ -158,7 +158,7 @@ export class Library {
         h: 130,
         color: i % 2 === 0 ? 'yellow' : 'lilac',
         text: n.text,
-        source: makeSource({ kind: 'chat', llm: 'astra', query: n.query })
+        source: makeSource({ kind: 'chat', llm: 'chat', query: n.query })
       }, palette);
       page.cells[brick.id] = brick;
     });

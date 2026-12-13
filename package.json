@@ -1,8 +1,8 @@
 {
-  "name": "script-learn-board",
+  "name": "nota-bene",
   "version": "0.1.0",
   "private": true,
-  "description": "Script Learn Board: paste study bricks from Astra AI into one browser.",
+  "description": "Nota Bene: paste study notes into a subject board in one browser.",
   "scripts": {
     "dev": "python3 -m http.server 8010"
   }

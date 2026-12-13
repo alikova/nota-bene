@@ -1,5 +1,5 @@
-const DEFAULT_BOARD = 'https://alikova.github.io/astra_notes/';
-const BRIDGE_ID = 'astra-board-bridge';
+const DEFAULT_BOARD = 'https://alikova.github.io/nota-bene/';
+const BRIDGE_ID = 'nota-bene-bridge';
 
 const statusEl = document.getElementById('status');
 const whereEl = document.getElementById('where');
@@ -12,7 +12,7 @@ function setStatus(text) {
 
 openLink.href = DEFAULT_BOARD;
 
-chrome.runtime.sendMessage({ type: 'astra-board-count' }, (res) => {
+chrome.runtime.sendMessage({ type: 'nota-bene-count' }, (res) => {
   const el = document.getElementById('count');
   if (!el) return;
   el.textContent = (res && res.ok) ? String(res.count) : '0';
@@ -35,7 +35,7 @@ connectBtn.addEventListener('click', async () => {
   setStatus('');
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab || !tab.url || !tab.id) {
-    setStatus('Open the Learn Board tab first.');
+    setStatus('Open the Nota Bene tab first.');
     return;
   }
   let page;
@@ -48,7 +48,7 @@ connectBtn.addEventListener('click', async () => {
     return;
   }
   if (/(\.|^)astra-ai\.co$/.test(page.hostname)) {
-    setStatus('This is the Astra chat. Connect the Script Learn Board page, not the chat.');
+    setStatus('This is the chat site. Connect the Nota Bene page, not the chat.');
     return;
   }
 

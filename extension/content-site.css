@@ -1,4 +1,4 @@
-#astra-board-chip {
+#nota-bene-chip {
   position: absolute;
   z-index: 2147483646;
   display: none;
@@ -14,17 +14,17 @@
   cursor: pointer;
   transform: translate(-50%, -120%);
 }
-#astra-board-chip.show { display: inline-flex; }
-#astra-board-chip .dot {
+#nota-bene-chip.show { display: inline-flex; }
+#nota-bene-chip .dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: #6D74FF;
   box-shadow: 0 0 10px rgba(109, 116, 255, 0.7);
 }
-#astra-board-chip:hover { border-color: #6D74FF; }
+#nota-bene-chip:hover { border-color: #6D74FF; }
 
-#astra-board-toast {
+#nota-bene-toast {
   position: fixed;
   z-index: 2147483647;
   right: 16px;
@@ -40,4 +40,4 @@
   pointer-events: none;
   transition: opacity .2s ease;
 }
-#astra-board-toast.show { opacity: 1; }
+#nota-bene-toast.show { opacity: 1; }

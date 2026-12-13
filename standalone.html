@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Script Learn Board</title>
+<title>Nota Bene</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -264,18 +264,18 @@
 <body>
   <div class="page">
     <header class="topnav">
-      <div class="brand"><span class="mark"></span>script <em>Board</em></div>
+      <div class="brand"><span class="mark"></span>nota <em>bene</em></div>
       <button class="ghost" id="addSubject">+ Subject</button>
     </header>
 
     <section class="hero">
       <div class="eyebrow"><i></i> Public board · this browser</div>
       <h1>Start here. Grow a <span class="pixel">study</span> nucleus.</h1>
-      <p>Open this link anywhere. Paste notes from Astra here, or get the Chrome shortcut so Save to Board appears on astra-ai.co.</p>
+      <p>Open this link anywhere. Paste notes from chat, or get the Chrome shortcut so Save to Board appears while you study online.</p>
       <div class="cta-row">
-        <button class="btn primary" id="startPaste">Paste from Astra</button>
+        <button class="btn primary" id="startPaste">Paste from chat</button>
         <button class="btn secondary" id="scrollTree">Explore subjects</button>
-        <a class="btn secondary" id="downloadExt" href="./script-learn-board-extension.zip" download="script-learn-board-extension.zip">Get Chrome shortcut</a>
+        <a class="btn secondary" id="downloadExt" href="./nota-bene-extension.zip" download="nota-bene-extension.zip">Get Chrome shortcut</a>
       </div>
       <details class="install">
         <summary>Install the Chrome shortcut · about a minute</summary>
@@ -283,7 +283,7 @@
           <li>Click <b>Get Chrome shortcut</b> and unzip the download.</li>
           <li>Open <code>chrome://extensions</code> → Developer mode → <b>Load unpacked</b> → pick that folder.</li>
           <li>Stay on this page, click the extension icon → <b>Connect this page</b>.</li>
-          <li>On astra-ai.co, select text → <b>Save to Board</b>. Reload this page to fetch the note.</li>
+          <li>On the chat site, select text → <b>Save to Board</b>. Reload this page to fetch the note.</li>
         </ol>
       </details>
     </section>
@@ -310,7 +310,7 @@
       <div class="panel-head">
         <div>
           <h2 id="panelTitle">Subject</h2>
-          <p id="panelSub">Notes saved from Astra in this browser</p>
+          <p id="panelSub">Notes saved in this browser</p>
         </div>
         <div class="panel-actions">
           <button class="btn secondary" id="panelPaste" style="padding:8px 14px;font-size:12px;">Paste</button>
@@ -324,7 +324,7 @@
   <div class="modal-overlay" id="pasteModal">
     <div class="modal">
       <h3>Paste as a note</h3>
-      <p class="hint" id="pasteHint">Copy from Astra AI, paste here, tag the topic. From stays Astra.</p>
+      <p class="hint" id="pasteHint">Copy from chat, paste here, tag the topic.</p>
       <label>Text</label>
       <textarea id="pasteText"></textarea>
       <label>Subject</label>
@@ -433,7 +433,7 @@
     $('panelTitle').textContent = book.title;
     const cells = Object.values(page.cells || {});
     $('panelSub').textContent = cells.length
-      ? cells.length + ' note(s) from Astra in this browser'
+      ? cells.length + ' note(s) in this browser'
       : 'No notes yet — paste something you learned';
     renderNotes(cells, accent);
     renderTree();
@@ -444,7 +444,7 @@
     notesEl.classList.toggle('hidden', !showNotes.checked);
     notesEl.innerHTML = '';
     if (!cells.length) {
-      notesEl.innerHTML = '<div class="empty">Notes are optional. Paste from Astra when something is worth keeping.</div>';
+      notesEl.innerHTML = '<div class="empty">Notes are optional. Paste when something is worth keeping.</div>';
       return;
     }
     cells.forEach((c) => {
@@ -452,7 +452,7 @@
       div.className = 'note';
       div.style.setProperty('--accent', accent);
       const src = c.source && c.source.kind === 'chat'
-        ? (c.source.llm || 'astra') + (c.source.query ? ' · ' + c.source.query : '')
+        ? (c.source.llm || 'chat') + (c.source.query ? ' · ' + c.source.query : '')
         : 'manual';
       div.innerHTML = `<p class="body">${escapeHtml(c.text || c.title || '')}</p><p class="src">${escapeHtml(src)}</p>`;
       notesEl.appendChild(div);
@@ -489,7 +489,7 @@
       x: 80 + (idx % 3) * 40,
       y: 80 + (idx % 3) * 30,
       text,
-      source: makeSource({ kind: 'chat', llm: 'astra', query: query || '' })
+      source: makeSource({ kind: 'chat', llm: 'chat', query: query || '' })
     });
     page.cells = page.cells || {};
     page.cells[brick.id] = brick;
@@ -508,7 +508,7 @@
     const book = index.books.find((b) => b.id === bookId);
     if (!book) return;
     const query = $('pasteQuery').value.trim();
-    await library.savePrefs({ lastLlm: 'astra', lastQuery: query });
+    await library.savePrefs({ lastLlm: 'chat', lastQuery: query });
     await addNoteToBook(book, text, query);
     $('pasteModal').classList.remove('show');
     await openSubject(book.id);
@@ -541,11 +541,11 @@
   window.addEventListener('message', (e) => {
     if (e.source !== window) return;
     const data = e.data;
-    if (!data || data.source !== 'script-learn-board-extension') return;
+    if (!data || data.source !== 'nota-bene-extension') return;
     if (data.type === 'pending-notes') ingestExtensionNotes(data.notes || []);
   });
 
-  window.postMessage({ source: 'script-learn-board-page', type: 'ready' }, '*');
+  window.postMessage({ source: 'nota-bene-page', type: 'ready' }, '*');
 
   showNotes.addEventListener('change', async () => {
     notesEl.classList.toggle('hidden', !showNotes.checked);

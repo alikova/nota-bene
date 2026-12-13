@@ -79,7 +79,7 @@ select.sb-btn{padding:6px 10px;}
 
 const TEMPLATE = `
 <div class="sb-topbar">
-  <div class="sb-brand">Script <span>Board</span></div>
+  <div class="sb-brand">Nota <span>Bene</span></div>
   <button class="sb-btn primary" data-a="paste">Paste</button>
   <button class="sb-btn" data-a="addNote">+ Note</button>
   <button class="sb-btn" data-a="addScript">+ Script</button>
@@ -121,8 +121,8 @@ const TEMPLATE = `
   <div>Click a brick to select, shift-click for more, or drag empty space to lasso. Toolbar applies color/font/outline.</div>
   <h4>Combining</h4>
   <div>Group draws a shared outline. Merge folds notes into one. Duplicate clones. Connect draws a labeled link.</div>
-  <h4>Paste from Astra</h4>
-  <div>Copy in Astra AI, then Paste here (or ⌘V / Ctrl+V). The clipboard is only text — From defaults to Astra AI; you add the topic.</div>
+  <h4>Paste from chat</h4>
+  <div>Copy from chat, then Paste here (or ⌘V / Ctrl+V). The clipboard is only text — From defaults to Chat; you add the topic.</div>
 </div>
 <div class="sb-boardwrap" data-el="boardwrap">
   <div class="sb-board" data-el="board">

@@ -1,12 +1,12 @@
 (function () {
   const chip = document.createElement('button');
-  chip.id = 'astra-board-chip';
+  chip.id = 'nota-bene-chip';
   chip.type = 'button';
   chip.innerHTML = '<span class="dot"></span>Save to Board';
   document.documentElement.appendChild(chip);
 
   const toast = document.createElement('div');
-  toast.id = 'astra-board-toast';
+  toast.id = 'nota-bene-toast';
   document.documentElement.appendChild(toast);
 
   let lastText = '';
@@ -49,17 +49,17 @@
     const body = (text || lastText || '').trim();
     if (!body) return;
     const res = await chrome.runtime.sendMessage({
-      type: 'astra-board-enqueue',
+      type: 'nota-bene-enqueue',
       note: {
         text: body,
-        llm: 'astra',
+        llm: 'chat',
         query: '',
         url: location.href,
         savedAt: Date.now()
       }
     });
     if (res && res.ok) {
-      showToast('Saved to Board queue. Open Learn Board to fetch.');
+      showToast('Saved. Open Nota Bene to fetch.');
       hideChip();
     } else {
       showToast('Could not save — try again');
@@ -83,7 +83,6 @@
     if (e.target !== chip) hideChip();
   });
 
-  // Shortcut: Alt+Shift+S
   document.addEventListener('keydown', (e) => {
     if (e.altKey && e.shiftKey && (e.key === 'S' || e.key === 's')) {
       const text = String(window.getSelection() || '').trim();
@@ -94,6 +93,6 @@
   });
 
   chrome.runtime.onMessage.addListener((msg) => {
-    if (msg && msg.type === 'astra-board-toast') showToast(msg.message || 'Saved');
+    if (msg && msg.type === 'nota-bene-toast') showToast(msg.message || 'Saved');
   });
 })();

@@ -1,10 +1,10 @@
-const MENU_ID = 'astra-board-save';
+const MENU_ID = 'nota-bene-save';
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
       id: MENU_ID,
-      title: 'Save to Script Board',
+      title: 'Save to Nota Bene',
       contexts: ['selection'],
       documentUrlPatterns: [
         'https://astra-ai.co/*',
@@ -20,26 +20,26 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   if (!text) return;
   await enqueueNote({
     text,
-    llm: 'astra',
+    llm: 'chat',
     query: '',
     url: info.pageUrl || (tab && tab.url) || '',
     savedAt: Date.now()
   });
   if (tab && tab.id != null) {
-    chrome.tabs.sendMessage(tab.id, { type: 'astra-board-toast', message: 'Saved — open Learn Board to fetch' }).catch(() => {});
+    chrome.tabs.sendMessage(tab.id, { type: 'nota-bene-toast', message: 'Saved — open Nota Bene to fetch' }).catch(() => {});
   }
 });
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
-  if (msg && msg.type === 'astra-board-enqueue') {
+  if (msg && msg.type === 'nota-bene-enqueue') {
     enqueueNote(msg.note).then(() => sendResponse({ ok: true })).catch((e) => sendResponse({ ok: false, error: String(e) }));
     return true;
   }
-  if (msg && msg.type === 'astra-board-take-pending') {
+  if (msg && msg.type === 'nota-bene-take-pending') {
     takePending().then((notes) => sendResponse({ ok: true, notes })).catch((e) => sendResponse({ ok: false, error: String(e) }));
     return true;
   }
-  if (msg && msg.type === 'astra-board-count') {
+  if (msg && msg.type === 'nota-bene-count') {
     chrome.storage.local.get({ pendingNotes: [] }, (data) => {
       sendResponse({ ok: true, count: (data.pendingNotes || []).length });
     });
@@ -53,7 +53,7 @@ async function enqueueNote(note) {
   pendingNotes.push({
     id: 'ext_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
     text: note.text,
-    llm: note.llm || 'astra',
+    llm: note.llm || 'chat',
     query: note.query || '',
     subjectHint: note.subjectHint || '',
     url: note.url || '',
