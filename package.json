@@ -2,7 +2,7 @@
   "name": "nota-bene",
   "version": "0.1.0",
   "private": true,
-  "description": "Nota Bene: paste study notes into a subject board in one browser.",
+  "description": "Nota Bene package metadata and local static server script.",
   "scripts": {
     "dev": "python3 -m http.server 8010"
   }
