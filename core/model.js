@@ -1,13 +1,8 @@
 /**
- * Nota Bene — one browser. Notes are pasted or saved from a chat site.
+ * Data shapes for Nota Bene: books, page bricks, palette, and source tags.
  *
- * IndexedDB `nota-bene-db` / store `kv`:
- *   settings:palette
- *   settings:prefs     last topic (not a login)
- *   library:index      books (e.g. one exam / subject)
- *   page:{pageId}      bricks on the board
- *
- * Source is this browser + chat (or typed by hand).
+ * IndexedDB keys (via storage.js):
+ *   settings:palette | settings:prefs | library:index | page:{pageId}
  */
 
 export const SCHEMA_VERSION = 1;
