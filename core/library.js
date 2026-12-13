@@ -3,6 +3,48 @@ import {
   KEYS, DEFAULT_PALETTE, emptyIndex, emptyPage, emptyPrefs, makeBook, makeBrick, makeSource, uid
 } from './model.js';
 
+const SUBJECT_SEED = [
+  {
+    title: 'Physics',
+    accent: '#6D74FF',
+    notes: [
+      {
+        text: 'Why is the dot product of perpendicular vectors zero?',
+        query: 'dot product perpendicular'
+      },
+      {
+        text: 'a·b = |a||b| cosθ. If θ = 90°, cosθ = 0, so a·b = 0.',
+        query: 'dot product perpendicular'
+      }
+    ]
+  },
+  {
+    title: 'Math',
+    accent: '#F5C542',
+    notes: [
+      {
+        text: 'Derivative of x² is 2x — rate of change, not just a formula.',
+        query: 'derivative of x squared'
+      }
+    ]
+  },
+  {
+    title: 'Chemistry',
+    accent: '#4ADE80',
+    notes: [
+      {
+        text: 'Ionic bonds transfer electrons; covalent bonds share them.',
+        query: 'ionic vs covalent'
+      }
+    ]
+  },
+  {
+    title: 'Biology',
+    accent: '#A78BFA',
+    notes: []
+  }
+];
+
 export class Library {
   constructor(store = new KvStore()) {
     this.store = store;
@@ -52,22 +94,26 @@ export class Library {
     const palette = await this.loadPalette();
     let index = await this.loadIndex();
     if (!index.books.length) {
-      const book = makeBook('Physics — exam prep');
-      const page = emptyPage();
-      this._seedFirstPage(page, palette);
-      await this.savePage(book.pageId, page);
       index = emptyIndex();
-      index.books = [book];
-      index.activeBookId = book.id;
+      for (const subject of SUBJECT_SEED) {
+        const book = makeBook(subject.title);
+        book.accent = subject.accent;
+        const page = emptyPage();
+        this._seedSubject(page, palette, subject);
+        await this.savePage(book.pageId, page);
+        index.books.push(book);
+      }
+      index.activeBookId = index.books[0].id;
       await this.saveIndex(index);
     }
     if (!index.activeBookId) index.activeBookId = index.books[0].id;
     return { index, palette };
   }
 
-  async createBook(title) {
+  async createBook(title, accent) {
     const index = await this.loadIndex();
     const book = makeBook(title);
+    book.accent = accent || GROUP_COLORS_CYCLE[index.books.length % GROUP_COLORS_CYCLE.length];
     await this.savePage(book.pageId, emptyPage());
     index.books.push(book);
     index.activeBookId = book.id;
@@ -97,21 +143,26 @@ export class Library {
     return index.books.find((b) => b.id === index.activeBookId) || index.books[0];
   }
 
-  _seedFirstPage(page, palette) {
-    const g = uid('grp');
-    page.groups[g] = { id: g, color: '#6D74FF', label: 'Dot product' };
-    const q = makeBrick('note', {
-      x: 80, y: 90, w: 240, h: 130, color: 'yellow', groupId: g,
-      text: 'Why is the dot product of perpendicular vectors zero?',
-      source: makeSource({ kind: 'chat', llm: 'astra', query: 'dot product perpendicular' })
-    }, palette);
-    const a = makeBrick('note', {
-      x: 350, y: 90, w: 280, h: 150, color: 'lilac', groupId: g,
-      text: 'a·b = |a||b| cosθ. If they are perpendicular, θ = 90°, cos90° = 0, so a·b = 0.',
-      source: makeSource({ kind: 'chat', llm: 'astra', query: 'dot product perpendicular' })
-    }, palette);
-    page.cells[q.id] = q;
-    page.cells[a.id] = a;
-    page.connections.push({ id: uid('conn'), from: q.id, to: a.id, label: 'Astra explained' });
+  async countNotes(pageId) {
+    const page = await this.loadPage(pageId);
+    if (!page || !page.cells) return 0;
+    return Object.keys(page.cells).length;
+  }
+
+  _seedSubject(page, palette, subject) {
+    subject.notes.forEach((n, i) => {
+      const brick = makeBrick('note', {
+        x: 80 + (i % 2) * 280,
+        y: 90 + Math.floor(i / 2) * 160,
+        w: 250,
+        h: 130,
+        color: i % 2 === 0 ? 'yellow' : 'lilac',
+        text: n.text,
+        source: makeSource({ kind: 'chat', llm: 'astra', query: n.query })
+      }, palette);
+      page.cells[brick.id] = brick;
+    });
   }
 }
+
+const GROUP_COLORS_CYCLE = ['#6D74FF', '#F5C542', '#4ADE80', '#A78BFA', '#5B8DEF', '#F472B6'];

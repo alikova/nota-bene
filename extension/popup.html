@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Script Learn Board</title>
+<style>
+  body {
+    margin: 0;
+    width: 280px;
+    font: 13px/1.45 Figtree, system-ui, sans-serif;
+    color: #FAFAFA;
+    background: #0A0A0A;
+    padding: 14px;
+  }
+  h1 { margin: 0 0 6px; font-size: 14px; letter-spacing: -.02em; }
+  p { margin: 0 0 10px; color: #A3A3AC; font-size: 12px; }
+  .count { font-weight: 700; color: #6D74FF; }
+  button, a.btn {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    margin-top: 8px;
+    color: #FAFAFA;
+    text-decoration: none;
+    background: #6D74FF;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 12px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  button.secondary, a.secondary {
+    background: transparent;
+    border: 1px solid #2A2A32;
+  }
+  button:disabled { opacity: .45; cursor: default; }
+  .status { min-height: 16px; margin: 8px 0 0; color: #F5C542; font-size: 11px; }
+  kbd {
+    font: 600 11px JetBrains Mono, monospace;
+    background: #16161C;
+    border: 1px solid #2A2A32;
+    border-radius: 6px;
+    padding: 1px 5px;
+  }
+</style>
+</head>
+<body>
+  <h1>Script Learn Board</h1>
+  <p>On <b>astra-ai.co</b>, select text → <b>Save to Board</b>, right‑click, or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>.</p>
+  <p>Queued notes: <span class="count" id="count">0</span></p>
+  <p id="where">Open your board page, then connect it once.</p>
+  <button type="button" id="connect">Connect this page</button>
+  <a class="btn secondary" id="open" href="http://localhost:8010/standalone.html" target="_blank" rel="noopener">Open Learn Board</a>
+  <p class="status" id="status"></p>
+  <script src="popup.js"></script>
+</body>
+</html>

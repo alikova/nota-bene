@@ -1,9 +1,9 @@
 /**
- * One IndexedDB: astra-learn-board-db / store "kv".
+ * One IndexedDB: script-learn-board-db / store "kv".
  * Keys are documented in model.js KEYS.
  */
 
-const DB_NAME = 'astra-learn-board-db';
+const DB_NAME = 'script-learn-board-db';
 const STORE = 'kv';
 
 function openDB() {
