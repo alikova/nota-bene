@@ -1,3 +1,4 @@
+// Popup logic: connect the open board tab and remember its URL.
 const DEFAULT_BOARD = 'https://alikova.github.io/nota-bene/';
 const BRIDGE_ID = 'nota-bene-bridge';
 
