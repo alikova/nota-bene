@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Script Learn Board",
+  "version": "0.2.0",
+  "description": "Save selected text from Astra AI into Script Learn Board with one shortcut.",
+  "permissions": ["storage", "contextMenus", "activeTab", "scripting"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "host_permissions": [
+    "https://astra-ai.co/*",
+    "https://*.astra-ai.co/*",
+    "http://localhost:8010/*",
+    "http://127.0.0.1:8010/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Script Learn Board",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://astra-ai.co/*", "https://*.astra-ai.co/*"],
+      "js": ["content-astra.js"],
+      "css": ["content-astra.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["http://localhost:8010/*", "http://127.0.0.1:8010/*"],
+      "js": ["content-board.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -2,105 +2,604 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Astra Learn Board — feature demo</title>
+<title>Script Learn Board</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0;height:100%;font-family:'Figtree',system-ui,sans-serif;color:#FAFAFA;background:#0A0A0A;}
-  .shell{display:flex;height:100%;}
-  .rail{width:270px;flex-shrink:0;background:#0A0A0A;border-right:1px solid #1F1F24;padding:22px 18px;display:flex;flex-direction:column;gap:14px;}
-  .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;letter-spacing:-0.03em;}
-  .logo i{width:22px;height:22px;border-radius:7px;background:#6D74FF;display:inline-block;}
-  .logo span{color:#F5C542;}
-  .badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0A0A0A;background:#F5C542;border-radius:999px;padding:3px 8px;width:fit-content;}
-  .rail p{margin:0;font-size:13px;line-height:1.5;color:#A3A3AC;}
-  .rail h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 6px;color:#71717A;font-weight:600;}
-  .books{display:flex;flex-direction:column;gap:6px;flex:1;overflow:auto;min-height:80px;}
-  .book{text-align:left;background:#111114;border:1px solid #1F1F24;color:#FAFAFA;border-radius:999px;padding:9px 14px;cursor:pointer;font:inherit;font-size:13px;font-weight:500;}
-  .book:hover{background:#1A1A20;}
-  .book.on{background:#6D74FF;border-color:#6D74FF;color:#fff;}
-  .rail button.act{width:100%;padding:10px 14px;border-radius:999px;border:1px solid #2A2A32;background:#111114;color:#FAFAFA;cursor:pointer;font:inherit;font-size:13px;font-weight:600;}
-  .rail button.act:hover{background:#1A1A20;}
-  .store{font-size:11px;line-height:1.5;color:#71717A;font-family:'JetBrains Mono',monospace;background:#111114;border:1px solid #1F1F24;border-radius:16px;padding:12px 14px;}
-  .store b{color:#A3A3AC;font-weight:600;font-family:'Figtree',sans-serif;display:block;margin-bottom:6px;}
-  #mount{flex:1;margin:14px;min-width:0;}
+  :root {
+    --bg: #0A0A0A;
+    --fg: #FAFAFA;
+    --muted: #A3A3AC;
+    --dim: #71717A;
+    --line: #1F1F24;
+    --panel: #111114;
+    --panel-2: #16161C;
+    --blue: #6D74FF;
+    --gold: #F5C542;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; min-height: 100%;
+    font-family: 'Figtree', system-ui, sans-serif;
+    color: var(--fg);
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(109,116,255,.18), transparent 55%),
+      radial-gradient(circle at 20% 80%, rgba(245,197,66,.05), transparent 35%),
+      var(--bg);
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image: radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,.35), transparent),
+      radial-gradient(1px 1px at 80px 120px, rgba(255,255,255,.25), transparent),
+      radial-gradient(1px 1px at 160px 70px, rgba(255,255,255,.2), transparent),
+      radial-gradient(1px 1px at 240px 180px, rgba(255,255,255,.3), transparent),
+      radial-gradient(1px 1px at 320px 40px, rgba(255,255,255,.2), transparent);
+    background-size: 360px 220px;
+    opacity: .55;
+  }
+  .page { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 28px 20px 80px; }
+
+  .topnav {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 36px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -.03em; }
+  .brand .mark {
+    width: 26px; height: 26px; border-radius: 999px;
+    background: conic-gradient(from 210deg, var(--gold), #fff3, var(--gold));
+    box-shadow: inset 0 0 0 5px var(--bg);
+  }
+  .brand em { font-style: normal; color: var(--muted); font-weight: 600; margin-left: 2px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; font-size: 12px; }
+  .topnav .ghost {
+    border: 1px solid var(--line); background: transparent; color: var(--fg);
+    border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .topnav .ghost:hover { background: var(--panel); }
+
+  .hero {
+    text-align: center;
+    padding: 12px 12px 8px;
+    animation: rise .7s ease both;
+  }
+  .hero .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 16px;
+  }
+  .hero .eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); display: inline-block; }
+  .hero h1 {
+    margin: 0 auto 12px; max-width: 720px;
+    font-size: clamp(32px, 5vw, 52px); line-height: 1.08; font-weight: 800; letter-spacing: -.04em;
+  }
+  .hero h1 .pixel {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    letter-spacing: -.06em;
+    background: linear-gradient(180deg, #fff, #c7c9ff);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p {
+    margin: 0 auto 22px; max-width: 520px;
+    color: var(--muted); font-size: 16px; line-height: 1.55;
+  }
+  .cta-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+  .install {
+    margin: 16px auto 0;
+    max-width: 560px;
+    text-align: left;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .install summary {
+    cursor: pointer;
+    list-style: none;
+    text-align: center;
+    color: var(--dim);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .install summary::-webkit-details-marker { display: none; }
+  .install ol { margin: 12px 0 0; padding-left: 18px; }
+  .install li { margin: 0 0 6px; }
+  .install code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--fg);
+  }
+  .btn {
+    border: none; border-radius: 999px; padding: 12px 18px;
+    font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .btn.primary { background: var(--blue); color: #fff; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.secondary {
+    background: transparent; color: var(--fg);
+    border: 1px solid transparent;
+    background-image: linear-gradient(var(--bg), var(--bg)), linear-gradient(120deg, var(--blue), var(--gold));
+    background-origin: border-box; background-clip: padding-box, border-box;
+  }
+
+  .orbit-wrap {
+    position: relative;
+    margin: 48px auto 0;
+    width: min(920px, 100%);
+    min-height: 520px;
+    animation: rise .8s .08s ease both;
+  }
+  .orbit-svg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none;
+  }
+  .nucleus {
+    position: absolute; left: 50%; top: 42%;
+    transform: translate(-50%, -50%);
+    width: 132px; height: 132px; border-radius: 999px;
+    display: grid; place-items: center; text-align: center;
+    background: radial-gradient(circle at 35% 30%, #2a2f6d, #12131a 62%, #0a0a0a);
+    border: 1px solid rgba(109,116,255,.45);
+    box-shadow: 0 0 0 10px rgba(109,116,255,.06), 0 0 40px rgba(109,116,255,.2);
+    z-index: 2;
+  }
+  .nucleus strong { display: block; font-size: 15px; letter-spacing: -.02em; }
+  .nucleus span { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); font-weight: 500; }
+
+  .subject {
+    position: absolute; z-index: 3;
+    width: 168px; padding: 14px 14px 12px;
+    border-radius: 18px;
+    background: rgba(17,17,20,.92);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+    cursor: pointer; text-align: left;
+    transition: transform .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .subject:hover, .subject.on {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+    background: #16161c;
+  }
+  .subject .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); margin-bottom: 10px;
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+  .subject h3 { margin: 0 0 4px; font-size: 15px; font-weight: 700; letter-spacing: -.02em; }
+  .subject .meta { margin: 0; font-size: 12px; color: var(--muted); }
+  .subject .fetch {
+    margin-top: 10px; display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: .02em;
+  }
+
+  .toolbar {
+    display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+    margin-top: 28px;
+  }
+  .toggle {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 12px; background: var(--panel); color: var(--muted);
+    font-size: 12px; font-weight: 600;
+  }
+  .toggle input { accent-color: var(--blue); }
+
+  .panel {
+    display: none;
+    margin: 36px auto 0;
+    max-width: 760px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 22px;
+    animation: rise .35s ease both;
+  }
+  .panel.show { display: block; }
+  .panel-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    margin-bottom: 16px;
+  }
+  .panel-head h2 { margin: 0; font-size: 22px; letter-spacing: -.03em; }
+  .panel-head p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+  .panel-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .notes { display: grid; gap: 10px; }
+  .notes.hidden { display: none; }
+  .note {
+    background: #0d0d10;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent, var(--blue));
+    border-radius: 14px;
+    padding: 14px 14px 12px;
+  }
+  .note .body { margin: 0; font-size: 14px; line-height: 1.5; color: #E8E8ED; white-space: pre-wrap; }
+  .note .src { margin: 8px 0 0; font-size: 11px; color: var(--dim); font-family: 'JetBrains Mono', monospace; }
+  .empty {
+    border: 1px dashed var(--line); border-radius: 14px; padding: 22px;
+    text-align: center; color: var(--muted); font-size: 13px;
+  }
+
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(0,0,0,.6);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    width: min(440px, 100%);
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 20px;
+  }
+  .modal h3 { margin: 0 0 8px; font-size: 18px; }
+  .modal .hint { margin: 0 0 12px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+  .modal label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin: 10px 0 4px; }
+  .modal textarea, .modal input, .modal select {
+    width: 100%; border-radius: 12px; border: 1px solid var(--line);
+    background: #0d0d10; color: var(--fg); font: inherit; font-size: 13px;
+    padding: 10px 12px; outline: none;
+  }
+  .modal textarea { min-height: 120px; resize: vertical; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+  .modal .row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+  .modal .row button {
+    border-radius: 999px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--fg); padding: 8px 14px;
+    font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .modal .row .go { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (max-width: 720px) {
+    .orbit-wrap { min-height: auto; display: grid; gap: 12px; padding-top: 8px; }
+    .orbit-svg, .nucleus { display: none; }
+    .subject { position: relative !important; left: auto !important; top: auto !important; width: 100%; }
+  }
 </style>
 </head>
 <body>
-<div class="shell">
-  <aside class="rail">
-    <div class="badge">Feature demo</div>
-    <div class="logo"><i></i>Astra <span>Board</span></div>
-    <p>One browser. Learn in Astra AI, copy a useful answer, Paste it here, tag the topic. Everything stays in this browser’s IndexedDB — no account sync, no other LLMs.</p>
-    <h2>Study books</h2>
-    <div class="books" id="books"></div>
-    <button class="act" id="newBook">+ New book</button>
-    <h2>This browser</h2>
-    <div class="store" id="store">astra-learn-board-db</div>
-  </aside>
-  <div id="mount"></div>
-</div>
+  <div class="page">
+    <header class="topnav">
+      <div class="brand"><span class="mark"></span>script <em>Board</em></div>
+      <button class="ghost" id="addSubject">+ Subject</button>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><i></i> Feature demo · one browser</div>
+      <h1>Start here. Grow a <span class="pixel">study</span> nucleus.</h1>
+      <p>Learn in Astra AI, then keep what clicked on this board. Notes stay in this browser. Download the extension so Save to Board shows up while you are on Astra.</p>
+      <div class="cta-row">
+        <button class="btn primary" id="startPaste">Paste from Astra</button>
+        <button class="btn secondary" id="scrollTree">Explore subjects</button>
+        <a class="btn secondary" href="./script-learn-board-extension.zip" download>Download extension</a>
+      </div>
+      <details class="install">
+        <summary>Install the shortcut · about a minute</summary>
+        <ol>
+          <li>Download the zip and unzip it.</li>
+          <li>In Chrome, open <code>chrome://extensions</code>, turn on Developer mode, then Load unpacked and choose the unzipped folder.</li>
+          <li>Come back to this page, click the extension icon, and press <b>Connect this page</b>. That is the link between the shortcut and this board.</li>
+          <li>On astra-ai.co, select text and click <b>Save to Board</b>. Open this page again — the note lands in a subject.</li>
+        </ol>
+      </details>
+    </section>
+
+    <div class="orbit-wrap" id="orbit">
+      <svg class="orbit-svg" id="orbitSvg" aria-hidden="true"></svg>
+      <div class="nucleus">
+        <div>
+          <strong>Your books</strong>
+          <span id="nucleusMeta">0 subjects</span>
+        </div>
+      </div>
+      <div id="subjects"></div>
+    </div>
+
+    <div class="toolbar">
+      <label class="toggle">
+        <input type="checkbox" id="showNotes" checked>
+        Show notes (optional)
+      </label>
+    </div>
+
+    <section class="panel" id="panel">
+      <div class="panel-head">
+        <div>
+          <h2 id="panelTitle">Subject</h2>
+          <p id="panelSub">Notes saved from Astra in this browser</p>
+        </div>
+        <div class="panel-actions">
+          <button class="btn secondary" id="panelPaste" style="padding:8px 14px;font-size:12px;">Paste</button>
+          <button class="btn primary" id="panelClose" style="padding:8px 14px;font-size:12px;background:#1A1A20;">Close</button>
+        </div>
+      </div>
+      <div class="notes" id="notes"></div>
+    </section>
+  </div>
+
+  <div class="modal-overlay" id="pasteModal">
+    <div class="modal">
+      <h3>Paste as a note</h3>
+      <p class="hint" id="pasteHint">Copy from Astra AI, paste here, tag the topic. From stays Astra.</p>
+      <label>Text</label>
+      <textarea id="pasteText"></textarea>
+      <label>Subject</label>
+      <select id="pasteSubject"></select>
+      <label>Topic</label>
+      <input id="pasteQuery" type="text" placeholder="e.g. dot product perpendicular">
+      <div class="row">
+        <button type="button" id="pasteCancel">Cancel</button>
+        <button type="button" class="go" id="pasteSave">Add note</button>
+      </div>
+    </div>
+  </div>
+
 <script type="module">
   import { Library } from './core/library.js';
-  import { NoteBoard } from './core/board.js';
-  import { KEYS } from './core/model.js';
+  import { makeBrick, makeSource, guessBrickType } from './core/model.js';
 
   const library = new Library();
-  const mount = document.getElementById('mount');
-  const booksEl = document.getElementById('books');
-  const storeEl = document.getElementById('store');
-  let board = null;
   let index = null;
+  let activeId = null;
+  let pagesCache = {};
 
-  function renderBooks() {
-    booksEl.innerHTML = '';
-    index.books.forEach((b) => {
-      const btn = document.createElement('button');
-      btn.className = 'book' + (b.id === index.activeBookId ? ' on' : '');
-      btn.textContent = b.title;
-      btn.addEventListener('click', async () => {
-        index = await library.setActiveBook(b.id);
-        await board.setPage(b.pageId);
-        renderBooks();
-        renderStore();
-      });
-      btn.addEventListener('dblclick', async () => {
-        const title = prompt('Rename book', b.title);
-        if (!title) return;
-        index = await library.renameBook(b.id, title);
-        renderBooks();
-      });
-      booksEl.appendChild(btn);
+  const $ = (id) => document.getElementById(id);
+  const subjectsEl = $('subjects');
+  const notesEl = $('notes');
+  const panel = $('panel');
+  const showNotes = $('showNotes');
+
+  function subjectAccent(book, i) {
+    return book.accent || ['#6D74FF', '#F5C542', '#4ADE80', '#A78BFA'][i % 4];
+  }
+
+  function layoutPositions(n) {
+    const cx = 50, cy = 42, r = n <= 2 ? 28 : 34;
+    if (n === 1) return [{ left: 50, top: 78 }];
+    return Array.from({ length: n }, (_, i) => {
+      const a = (-90 + (360 / n) * i) * Math.PI / 180;
+      return { left: cx + Math.cos(a) * r, top: cy + Math.sin(a) * r };
     });
   }
 
-  async function renderStore() {
-    const keys = await library.listKeys();
-    const listed = keys.length ? keys.join('\n') : [
-      KEYS.palette, KEYS.prefs, KEYS.index, 'page:…'
-    ].join('\n');
-    storeEl.innerHTML = '<b>astra-learn-board-db / kv</b>' + listed.replace(/</g, '&lt;').replace(/\n/g, '<br>');
+  function drawOrbit(n) {
+    const svg = $('orbitSvg');
+    const rect = svg.getBoundingClientRect();
+    const w = rect.width || 900, h = rect.height || 520;
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    const cx = w / 2, cy = h * 0.42;
+    const rx = Math.min(w, h) * 0.34, ry = Math.min(w, h) * 0.30;
+    let rings = '';
+    for (let k = 1; k <= 2; k++) {
+      rings += `<ellipse cx="${cx}" cy="${cy}" rx="${rx * k / 2 + rx / 2}" ry="${ry * k / 2 + ry / 2}" fill="none" stroke="rgba(109,116,255,${0.12 / k})" stroke-width="1" stroke-dasharray="4 8"/>`;
+    }
+    let spokes = '';
+    for (let i = 0; i < n; i++) {
+      const a = (-90 + (360 / Math.max(n, 1)) * i) * Math.PI / 180;
+      const x = cx + Math.cos(a) * rx;
+      const y = cy + Math.sin(a) * ry;
+      spokes += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(163,163,172,.22)" stroke-width="1"/>`;
+    }
+    svg.innerHTML = rings + spokes;
   }
 
-  const { index: ready, palette } = await library.ensureReady();
-  index = ready;
-  const book = library.activeBook(index);
-  board = new NoteBoard(mount, { library, pageId: book.pageId, palette, skipEnsure: true });
-  window.board = board;
-  window.library = library;
-  renderBooks();
-  renderStore();
-  mount.addEventListener('state-changed', () => renderStore());
+  async function loadPage(book) {
+    if (!pagesCache[book.pageId]) {
+      pagesCache[book.pageId] = (await library.loadPage(book.pageId)) || { cells: {} };
+    }
+    return pagesCache[book.pageId];
+  }
 
-  document.getElementById('newBook').addEventListener('click', async () => {
-    const title = prompt('Book title', 'New subject');
-    if (title === null) return;
+  async function renderTree() {
+    const books = index.books;
+    $('nucleusMeta').textContent = books.length + (books.length === 1 ? ' subject' : ' subjects');
+    subjectsEl.innerHTML = '';
+    const pos = layoutPositions(books.length);
+    drawOrbit(books.length);
+
+    for (let i = 0; i < books.length; i++) {
+      const book = books[i];
+      const page = await loadPage(book);
+      const count = Object.keys(page.cells || {}).length;
+      const accent = subjectAccent(book, i);
+      const el = document.createElement('button');
+      el.className = 'subject' + (book.id === activeId ? ' on' : '');
+      el.style.setProperty('--accent', accent);
+      el.style.left = pos[i].left + '%';
+      el.style.top = pos[i].top + '%';
+      el.style.transform = 'translate(-50%, -50%)';
+      el.innerHTML = `<div class="dot"></div><h3>${escapeHtml(book.title)}</h3><p class="meta">${count} note${count === 1 ? '' : 's'}</p><div class="fetch">Fetch notes →</div>`;
+      el.addEventListener('click', () => openSubject(book.id));
+      subjectsEl.appendChild(el);
+    }
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  async function openSubject(bookId) {
+    activeId = bookId;
+    index = await library.setActiveBook(bookId);
+    const book = library.activeBook(index);
+    const page = await loadPage(book);
+    const accent = subjectAccent(book, index.books.findIndex((b) => b.id === book.id));
+    panel.classList.add('show');
+    panel.style.setProperty('--accent', accent);
+    $('panelTitle').textContent = book.title;
+    const cells = Object.values(page.cells || {});
+    $('panelSub').textContent = cells.length
+      ? cells.length + ' note(s) from Astra in this browser'
+      : 'No notes yet — paste something you learned';
+    renderNotes(cells, accent);
+    renderTree();
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderNotes(cells, accent) {
+    notesEl.classList.toggle('hidden', !showNotes.checked);
+    notesEl.innerHTML = '';
+    if (!cells.length) {
+      notesEl.innerHTML = '<div class="empty">Notes are optional. Paste from Astra when something is worth keeping.</div>';
+      return;
+    }
+    cells.forEach((c) => {
+      const div = document.createElement('div');
+      div.className = 'note';
+      div.style.setProperty('--accent', accent);
+      const src = c.source && c.source.kind === 'chat'
+        ? (c.source.llm || 'astra') + (c.source.query ? ' · ' + c.source.query : '')
+        : 'manual';
+      div.innerHTML = `<p class="body">${escapeHtml(c.text || c.title || '')}</p><p class="src">${escapeHtml(src)}</p>`;
+      notesEl.appendChild(div);
+    });
+  }
+
+  function fillSubjectSelect(preferredId) {
+    const sel = $('pasteSubject');
+    sel.innerHTML = index.books.map((b) => `<option value="${b.id}">${escapeHtml(b.title)}</option>`).join('');
+    sel.value = preferredId || activeId || index.activeBookId;
+  }
+
+  async function openPaste(prefill) {
+    fillSubjectSelect();
+    $('pasteQuery').value = (await library.loadPrefs()).lastQuery || '';
+    let body = prefill;
+    if (body == null) {
+      try { body = await navigator.clipboard.readText(); } catch (e) { body = ''; }
+    }
+    body = (body || '').trim();
+    $('pasteText').value = body;
+    $('pasteHint').textContent = body
+      ? 'Tag the topic, pick a subject, then add the note.'
+      : 'Clipboard empty or blocked — click the box and press ⌘V / Ctrl+V.';
+    $('pasteModal').classList.add('show');
+    $('pasteText').focus();
+  }
+
+  async function addNoteToBook(book, text, query) {
+    const page = await loadPage(book);
+    const type = guessBrickType(text);
+    const idx = Object.keys(page.cells || {}).length;
+    const brick = makeBrick(type, {
+      x: 80 + (idx % 3) * 40,
+      y: 80 + (idx % 3) * 30,
+      text,
+      source: makeSource({ kind: 'chat', llm: 'astra', query: query || '' })
+    });
+    page.cells = page.cells || {};
+    page.cells[brick.id] = brick;
+    pagesCache[book.pageId] = page;
+    await library.savePage(book.pageId, page);
+    return brick.id;
+  }
+
+  async function savePaste() {
+    const text = $('pasteText').value.trim();
+    if (!text) {
+      $('pasteHint').textContent = 'Paste text into the box first.';
+      return;
+    }
+    const bookId = $('pasteSubject').value;
+    const book = index.books.find((b) => b.id === bookId);
+    if (!book) return;
+    const query = $('pasteQuery').value.trim();
+    await library.savePrefs({ lastLlm: 'astra', lastQuery: query });
+    await addNoteToBook(book, text, query);
+    $('pasteModal').classList.remove('show');
+    await openSubject(book.id);
+  }
+
+  function matchSubject(hint) {
+    if (!hint) return null;
+    const h = hint.toLowerCase();
+    return index.books.find((b) => b.title.toLowerCase().includes(h) || h.includes(b.title.toLowerCase())) || null;
+  }
+
+  async function ingestExtensionNotes(notes) {
+    if (!notes || !notes.length) return;
+    let target = (activeId && index.books.find((b) => b.id === activeId)) || library.activeBook(index);
+    for (const n of notes) {
+      const hinted = matchSubject(n.subjectHint);
+      const book = hinted || target;
+      await addNoteToBook(book, n.text, n.query || '');
+      target = book;
+    }
+    await renderTree();
+    await openSubject(target.id);
+    const banner = document.createElement('div');
+    banner.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:80;background:#16161C;border:1px solid #2A2A32;color:#FAFAFA;padding:12px 14px;border-radius:14px;font:600 12px Figtree,system-ui,sans-serif;';
+    banner.textContent = 'Fetched ' + notes.length + ' note(s) from the extension';
+    document.body.appendChild(banner);
+    setTimeout(() => banner.remove(), 2800);
+  }
+
+  window.addEventListener('message', (e) => {
+    if (e.source !== window) return;
+    const data = e.data;
+    if (!data || data.source !== 'script-learn-board-extension') return;
+    if (data.type === 'pending-notes') ingestExtensionNotes(data.notes || []);
+  });
+
+  window.postMessage({ source: 'script-learn-board-page', type: 'ready' }, '*');
+
+  showNotes.addEventListener('change', async () => {
+    notesEl.classList.toggle('hidden', !showNotes.checked);
+    if (activeId) {
+      const book = index.books.find((b) => b.id === activeId);
+      if (book) {
+        const page = await loadPage(book);
+        renderNotes(Object.values(page.cells || {}), subjectAccent(book, index.books.indexOf(book)));
+      }
+    }
+  });
+
+  $('panelClose').addEventListener('click', () => {
+    panel.classList.remove('show');
+    activeId = null;
+    renderTree();
+  });
+  $('panelPaste').addEventListener('click', () => openPaste());
+  $('startPaste').addEventListener('click', () => openPaste());
+  $('scrollTree').addEventListener('click', () => $('orbit').scrollIntoView({ behavior: 'smooth' }));
+  $('pasteCancel').addEventListener('click', () => $('pasteModal').classList.remove('show'));
+  $('pasteSave').addEventListener('click', savePaste);
+  $('addSubject').addEventListener('click', async () => {
+    const title = prompt('Subject / course name', 'History');
+    if (!title) return;
     const created = await library.createBook(title);
     index = created.index;
-    await board.setPage(created.book.pageId);
-    renderBooks();
-    renderStore();
+    pagesCache = {};
+    await renderTree();
+    await openSubject(created.book.id);
   });
+
+  window.addEventListener('paste', (e) => {
+    if ($('pasteModal').classList.contains('show')) {
+      if (e.target === $('pasteText')) return;
+      e.preventDefault();
+      const text = e.clipboardData ? e.clipboardData.getData('text/plain') : '';
+      $('pasteText').value = (text || '').trim();
+      return;
+    }
+    const t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    const text = e.clipboardData ? e.clipboardData.getData('text/plain') : '';
+    if (!text) return;
+    e.preventDefault();
+    openPaste(text);
+  });
+
+  window.addEventListener('resize', () => drawOrbit(index ? index.books.length : 0));
+
+  const ready = await library.ensureReady();
+  index = ready.index;
+  await renderTree();
+  window.library = library;
 </script>
 </body>
 </html>

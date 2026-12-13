@@ -79,7 +79,7 @@ select.sb-btn{padding:6px 10px;}
 
 const TEMPLATE = `
 <div class="sb-topbar">
-  <div class="sb-brand">Astra <span>Board</span></div>
+  <div class="sb-brand">Script <span>Board</span></div>
   <button class="sb-btn primary" data-a="paste">Paste</button>
   <button class="sb-btn" data-a="addNote">+ Note</button>
   <button class="sb-btn" data-a="addScript">+ Script</button>

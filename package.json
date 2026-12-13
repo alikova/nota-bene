@@ -1,8 +1,8 @@
 {
-  "name": "astra-learn-board",
+  "name": "script-learn-board",
   "version": "0.1.0",
   "private": true,
-  "description": "Astra AI feature demo: paste study bricks into a Lego board in one browser.",
+  "description": "Script Learn Board: paste study bricks from Astra AI into one browser.",
   "scripts": {
     "dev": "python3 -m http.server 8010"
   }

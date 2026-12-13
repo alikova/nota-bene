@@ -1,7 +1,7 @@
 /**
- * Astra Learn Board — one browser, one product (Astra AI).
+ * Script Learn Board — one browser. Notes come from Astra AI.
  *
- * IndexedDB `astra-learn-board-db` / store `kv`:
+ * IndexedDB `script-learn-board-db` / store `kv`:
  *   settings:palette
  *   settings:prefs     last topic (not a login)
  *   library:index      books (e.g. one exam / subject)
