@@ -57,8 +57,22 @@ One-click install from the Chrome Web Store can come later; until then this Load
 
 | Path | Role |
 | --- | --- |
-| `index.html` / `standalone.html` | Public board UI |
-| `core/` | Library, storage (IndexedDB), model |
-| `extension/` | Chrome shortcut source |
-| `nota-bene-extension.zip` | Same extension, ready to download from the board |
+| `index.html` | Root redirect to the board |
+| `standalone.html` | Public board: subjects, notes, paste, extension download |
+| `core/config.js` | Public board URL |
+| `core/model.js` | Note/brick shapes and IndexedDB key names |
+| `core/storage.js` | IndexedDB get/set |
+| `core/library.js` | Subjects (books) and page save/load |
+| `core/board.js` | Optional Lego canvas (not used by the public page) |
+| `extension/manifest.json` | Chrome extension definition |
+| `extension/background.js` | Queue + context menu |
+| `extension/content-site.js` / `.css` | Save to Board chip on the chat site |
+| `extension/content-board.js` | Sends queued notes into the board page |
+| `extension/popup.html` / `popup.js` | Connect this page + open board |
+| `extension/icons/` | Toolbar icons |
+| `nota-bene-extension.zip` | Packaged extension for **Get Chrome shortcut** |
+| `.github/workflows/pages.yml` | Optional Pages deploy via Actions |
+| `.nojekyll` | Tell Pages not to run Jekyll |
+
+No keys, SSH files, or credentials belong in this repo.
 
