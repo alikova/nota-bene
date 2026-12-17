@@ -59,7 +59,8 @@ One-click install from the Chrome Web Store can come later; until then this Load
 | Path | Role |
 | --- | --- |
 | `index.html` | Root redirect to the board |
-| `standalone.html` | Public board: subjects, notes, paste, extension download |
+| `standalone.html` | Public board: subjects, Lego canvas, mind map, extension download |
+| `core/mindmap.js` | Right-side transparent mind map for a subject |
 | `core/config.js` | Public board URL |
 | `core/model.js` | Note/brick shapes and IndexedDB key names |
 | `core/storage.js` | IndexedDB get/set |

@@ -189,35 +189,76 @@
   .panel {
     display: none;
     margin: 36px auto 0;
-    max-width: 760px;
-    background: var(--panel-2);
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    padding: 22px;
+    max-width: 1200px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
     animation: rise .35s ease both;
   }
   .panel.show { display: block; }
   .panel-head {
     display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
+    padding: 0 4px;
   }
   .panel-head h2 { margin: 0; font-size: 22px; letter-spacing: -.03em; }
   .panel-head p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
   .panel-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .notes { display: grid; gap: 10px; }
-  .notes.hidden { display: none; }
-  .note {
-    background: #0d0d10;
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--accent, var(--blue));
-    border-radius: 14px;
-    padding: 14px 14px 12px;
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+    gap: 12px;
+    min-height: 560px;
   }
-  .note .body { margin: 0; font-size: 14px; line-height: 1.5; color: #E8E8ED; white-space: pre-wrap; }
-  .note .src { margin: 8px 0 0; font-size: 11px; color: var(--dim); font-family: 'JetBrains Mono', monospace; }
-  .empty {
-    border: 1px dashed var(--line); border-radius: 14px; padding: 22px;
-    text-align: center; color: var(--muted); font-size: 13px;
+  .board-host {
+    min-height: 560px;
+    height: min(70vh, 720px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    overflow: hidden;
+    background: #0A0A0A;
+  }
+  .mind-host {
+    position: relative;
+    min-height: 560px;
+    height: min(70vh, 720px);
+    border-radius: 20px;
+    border: 1px solid rgba(109,116,255,.22);
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(109,116,255,.12), transparent 55%),
+      rgba(8, 8, 12, .55);
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+  }
+  .mm-root { display: flex; flex-direction: column; height: 100%; color: var(--fg); }
+  .mm-head { padding: 14px 14px 6px; }
+  .mm-head strong { display: block; font-size: 14px; letter-spacing: -.02em; }
+  .mm-sub { font-size: 11px; color: var(--dim); }
+  .mm-tools { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 10px; }
+  .mm-tools button {
+    border-radius: 999px; border: 1px solid rgba(255,255,255,.12);
+    background: rgba(17,17,20,.55); color: var(--fg);
+    font: 600 11px Figtree, system-ui, sans-serif; padding: 6px 10px; cursor: pointer;
+  }
+  .mm-tools button.on, .mm-tools button:hover { border-color: rgba(109,116,255,.55); }
+  .mm-stage { position: relative; flex: 1; min-height: 0; }
+  .mm-edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .mm-nodes { position: absolute; inset: 0; }
+  .mm-node {
+    position: absolute; width: 96px; min-height: 36px;
+    border-radius: 14px; padding: 8px 10px;
+    border: 1px solid rgba(255,255,255,.16);
+    background: rgba(10,10,14,.35);
+    color: #E8E8ED; font: 600 11px/1.35 Figtree, system-ui, sans-serif;
+    text-align: left; cursor: grab; backdrop-filter: blur(8px);
+  }
+  .mm-node.on { border-color: rgba(109,116,255,.7); box-shadow: 0 0 0 1px rgba(109,116,255,.25); }
+  .mm-node.link { border-color: var(--gold); }
+  .mm-node span { display: block; overflow: hidden; }
+  @media (max-width: 900px) {
+    .workspace { grid-template-columns: 1fr; }
+    .mind-host, .board-host { height: 480px; }
   }
 
   .modal-overlay {
@@ -301,25 +342,23 @@
       <div id="subjects"></div>
     </div>
 
-    <div class="toolbar">
-      <label class="toggle">
-        <input type="checkbox" id="showNotes" checked>
-        Show notes (optional)
-      </label>
-    </div>
-
     <section class="panel" id="panel">
       <div class="panel-head">
         <div>
           <h2 id="panelTitle">Subject</h2>
-          <p id="panelSub">Notes saved in this browser</p>
+          <p id="panelSub">Lego board + mind map — drag, edit, connect</p>
         </div>
         <div class="panel-actions">
+          <button class="btn secondary" id="panelRename" style="padding:8px 14px;font-size:12px;">Rename</button>
+          <button class="btn secondary" id="panelCorrection" style="padding:8px 14px;font-size:12px;">+ Correction</button>
           <button class="btn secondary" id="panelPaste" style="padding:8px 14px;font-size:12px;">Paste</button>
           <button class="btn primary" id="panelClose" style="padding:8px 14px;font-size:12px;background:#1A1A20;">Close</button>
         </div>
       </div>
-      <div class="notes" id="notes"></div>
+      <div class="workspace">
+        <div class="board-host" id="boardHost"></div>
+        <aside class="mind-host" id="mindHost" aria-label="Mind map"></aside>
+      </div>
     </section>
   </div>
 
@@ -343,17 +382,19 @@
 <script type="module">
   import { Library } from './core/library.js';
   import { makeBrick, makeSource, guessBrickType } from './core/model.js';
+  import { NoteBoard } from './core/board.js';
+  import { MindMap, mindmapFromCells } from './core/mindmap.js';
 
   const library = new Library();
   let index = null;
   let activeId = null;
   let pagesCache = {};
+  let board = null;
+  let mind = null;
 
   const $ = (id) => document.getElementById(id);
   const subjectsEl = $('subjects');
-  const notesEl = $('notes');
   const panel = $('panel');
-  const showNotes = $('showNotes');
 
   function subjectAccent(book, i) {
     return book.accent || ['#6D74FF', '#F5C542', '#4ADE80', '#A78BFA'][i % 4];
@@ -424,10 +465,60 @@
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
+  async function saveMindmap(data) {
+    const book = index.books.find((b) => b.id === activeId);
+    if (!book) return;
+    const page = await loadPage(book);
+    page.mindmap = data;
+    pagesCache[book.pageId] = page;
+    await library.savePage(book.pageId, page);
+  }
+
+  function ensureMind() {
+    if (mind) return mind;
+    mind = new MindMap($('mindHost'), {
+      onChange: (data) => { saveMindmap(data); },
+      onSyncBricks: async () => {
+        const book = index.books.find((b) => b.id === activeId);
+        if (!book) return;
+        delete pagesCache[book.pageId];
+        const page = await loadPage(book);
+        const data = mindmapFromCells(page.cells || {});
+        mind.setData(data, page.cells);
+        await saveMindmap(data);
+      }
+    });
+    return mind;
+  }
+
+  async function mountBoard(book) {
+    let host = $('boardHost');
+    if (board) {
+      try { board.destroy(); } catch (e) { /* ok */ }
+      board = null;
+    }
+    const clean = host.cloneNode(false);
+    host.parentNode.replaceChild(clean, host);
+    clean.id = 'boardHost';
+    clean.className = 'board-host';
+    host = clean;
+    board = new NoteBoard(host, {
+      library,
+      pageId: book.pageId,
+      skipEnsure: true
+    });
+    await board._ready;
+    host.addEventListener('state-changed', async () => {
+      delete pagesCache[book.pageId];
+      await renderTree();
+    });
+  }
+
   async function openSubject(bookId) {
     activeId = bookId;
     index = await library.setActiveBook(bookId);
     const book = library.activeBook(index);
+    delete pagesCache[book.pageId];
     const page = await loadPage(book);
     const accent = subjectAccent(book, index.books.findIndex((b) => b.id === book.id));
     panel.classList.add('show');
@@ -435,30 +526,12 @@
     $('panelTitle').textContent = book.title;
     const cells = Object.values(page.cells || {});
     $('panelSub').textContent = cells.length
-      ? cells.length + ' note(s) in this browser'
-      : 'No notes yet — paste something you learned';
-    renderNotes(cells, accent);
-    renderTree();
+      ? cells.length + ' brick(s) — drag, edit text, connect, group'
+      : 'Empty board — paste or add a note brick, then map ideas on the right';
+    await mountBoard(book);
+    ensureMind().setData(page.mindmap, page.cells);
+    await renderTree();
     panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  function renderNotes(cells, accent) {
-    notesEl.classList.toggle('hidden', !showNotes.checked);
-    notesEl.innerHTML = '';
-    if (!cells.length) {
-      notesEl.innerHTML = '<div class="empty">Notes are optional. Paste when something is worth keeping.</div>';
-      return;
-    }
-    cells.forEach((c) => {
-      const div = document.createElement('div');
-      div.className = 'note';
-      div.style.setProperty('--accent', accent);
-      const src = c.source && c.source.kind === 'chat'
-        ? (c.source.llm || 'chat') + (c.source.query ? ' · ' + c.source.query : '')
-        : 'manual';
-      div.innerHTML = `<p class="body">${escapeHtml(c.text || c.title || '')}</p><p class="src">${escapeHtml(src)}</p>`;
-      notesEl.appendChild(div);
-    });
   }
 
   function fillSubjectSelect(preferredId) {
@@ -483,18 +556,29 @@
     $('pasteText').focus();
   }
 
-  async function addNoteToBook(book, text, query) {
+  async function addNoteToBook(book, text, query, extra = {}) {
+    delete pagesCache[book.pageId];
     const page = await loadPage(book);
-    const type = guessBrickType(text);
+    const type = extra.type || guessBrickType(text);
     const idx = Object.keys(page.cells || {}).length;
     const brick = makeBrick(type, {
-      x: 80 + (idx % 3) * 40,
-      y: 80 + (idx % 3) * 30,
+      x: extra.x ?? (80 + (idx % 3) * 40),
+      y: extra.y ?? (80 + (idx % 3) * 30),
       text,
+      color: extra.color,
       source: makeSource({ kind: 'chat', llm: 'chat', query: query || '' })
     });
     page.cells = page.cells || {};
     page.cells[brick.id] = brick;
+    if (extra.connectFrom && page.cells[extra.connectFrom]) {
+      page.connections = page.connections || [];
+      page.connections.push({
+        id: 'conn_' + Date.now().toString(36),
+        from: extra.connectFrom,
+        to: brick.id,
+        label: extra.linkLabel || 'correction'
+      });
+    }
     pagesCache[book.pageId] = page;
     await library.savePage(book.pageId, page);
     return brick.id;
@@ -549,23 +633,43 @@
 
   window.postMessage({ source: 'nota-bene-page', type: 'ready' }, '*');
 
-  showNotes.addEventListener('change', async () => {
-    notesEl.classList.toggle('hidden', !showNotes.checked);
-    if (activeId) {
-      const book = index.books.find((b) => b.id === activeId);
-      if (book) {
-        const page = await loadPage(book);
-        renderNotes(Object.values(page.cells || {}), subjectAccent(book, index.books.indexOf(book)));
-      }
-    }
-  });
-
   $('panelClose').addEventListener('click', () => {
+    if (board) {
+      try { board.destroy(); } catch (e) { /* ok */ }
+      board = null;
+    }
     panel.classList.remove('show');
     activeId = null;
     renderTree();
   });
   $('panelPaste').addEventListener('click', () => openPaste());
+  $('panelRename').addEventListener('click', async () => {
+    const book = index.books.find((b) => b.id === activeId);
+    if (!book) return;
+    const title = prompt('Subject name', book.title);
+    if (!title) return;
+    index = await library.renameBook(book.id, title);
+    $('panelTitle').textContent = title.trim();
+    await renderTree();
+  });
+  $('panelCorrection').addEventListener('click', async () => {
+    const book = index.books.find((b) => b.id === activeId);
+    if (!book) return;
+    const text = prompt('Correction / fix to add', '');
+    if (!text || !text.trim()) return;
+    const selectedId = board && board.selected && board.selected.size === 1
+      ? [...board.selected][0]
+      : null;
+    await addNoteToBook(book, text.trim(), 'correction', {
+      type: 'note',
+      color: 'coral',
+      x: 120,
+      y: 200,
+      connectFrom: selectedId,
+      linkLabel: 'corrects'
+    });
+    await openSubject(book.id);
+  });
   $('startPaste').addEventListener('click', () => openPaste());
   $('scrollTree').addEventListener('click', () => $('orbit').scrollIntoView({ behavior: 'smooth' }));
   $('pasteCancel').addEventListener('click', () => $('pasteModal').classList.remove('show'));

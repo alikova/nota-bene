@@ -1,6 +1,6 @@
 /**
- * Optional Lego-style canvas board (paste bricks, groups, palette).
- * The public demo page uses standalone.html instead of mounting this.
+ * Lego-style canvas: drag bricks, edit text, group, connect, palette.
+ * Mounted by standalone.html when a subject is opened.
  */
 import { Library } from './library.js';
 import {
